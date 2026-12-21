@@ -45,7 +45,7 @@ jobs:
           python -m pip install -e ".[accelerated]"
           python -c "import numba"
           python -m pytest -q -p no:cacheprovider \
-            tests/test_compiled_union_find.py
+            tests/test_compiled_union_find.py tests/test_lazy_offset_uf.py
 
   build:
     needs: [lint, test]

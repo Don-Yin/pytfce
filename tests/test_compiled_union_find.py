@@ -224,7 +224,7 @@ def test_compilation_failure_does_not_fall_back(monkeypatch, backend):
     def failed_compile(*args, **kwargs):
         raise RuntimeError("Numba compilation failed")
 
-    monkeypatch.setattr(kernel, "activate", failed_compile)
+    monkeypatch.setattr(kernel, "activate_lazy", failed_compile)
     z, mask = small_case("random")
     with pytest.raises(RuntimeError, match="compilation failed"):
         ptfce_exact(z, mask, uf_backend=backend, max_thresholds=2,

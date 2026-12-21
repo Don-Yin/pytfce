@@ -8,6 +8,7 @@ from importlib import metadata as _metadata
 
 from pytfce.core.grf import aggregate_logpvals_vec, pvox_clust
 from pytfce.core.ptfce_baseline import ptfce as ptfce_baseline
+from pytfce.core.ptfce_continuous import ptfce_continuous_limit
 from pytfce.core.ptfce_exact import ptfce_exact
 from pytfce.core.smoothness import (
     estimate_smoothness,
@@ -28,6 +29,7 @@ __all__ = [
     "estimate_smoothness_from_residuals",
     "fwer_z_threshold",
     "ptfce_baseline",
+    "ptfce_continuous_limit",
     "ptfce_exact",
     "pvox_clust",
 ]

@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- `ptfce_continuous_limit`: grid-free continuous pTFCE limit $\sqrt{2I(v)}$
+  via compensated lazy-offset union-find (requires `pytfce[accelerated]`).
+- `batch_lut` option on `ptfce_exact` to compare vectorised vs scalar
+  lookup-table queries.
+- Regression tests in `tests/test_lazy_offset_uf.py` verifying matched-grid
+  parity with `ptfce_baseline`, all-below-$z_{\mathrm{est}}$ prefix collapse,
+  and $O(1/n)$ convergence to `ptfce_continuous_limit`.
+
+### Changed
+
+- Rewrote `ptfce_exact` with analytical prefix-sum collapse below
+  `z_est_thr = 1.3` and a compensated double-double (Knuth TwoSum) lazy-offset
+  active-root union-find sweep above `1.3`, reducing per-threshold work from
+  $O(nN)$ to active-root updates while matching previous outputs to
+  $\le 7.11\times 10^{-14}$ (with numerically identical Python and Numba
+  backends).
+
 ## [0.1.3] - 2026-11-19
 
 ### Added

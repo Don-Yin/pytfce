@@ -2,7 +2,7 @@
 
 Everything below is importable from `pytfce`. Arrays are NumPy; 3-D maps share one shape.
 
-- [`ptfce_baseline`](#ptfce_baseline) and [`ptfce_exact`](#ptfce_exact): enhance a Z-map
+- [`ptfce_baseline`](#ptfce_baseline), [`ptfce_exact`](#ptfce_exact) and [`ptfce_continuous_limit`](#ptfce_continuous_limit): enhance a Z-map
 - [`estimate_smoothness`](#estimate_smoothness) and [`estimate_smoothness_from_residuals`](#estimate_smoothness_from_residuals): smoothness for the GRF model
 - [`fwer_z_threshold`](#fwer_z_threshold), [`pvox_clust`](#pvox_clust) and [`aggregate_logpvals_vec`](#aggregate_logpvals_vec): the GRF building blocks
 
@@ -38,10 +38,11 @@ Returns the [result dict](#result-dict).
 
 ```python
 ptfce_exact(Z, mask, z_est_thr=1.3, lut_density=120, use_lut=True, max_thresholds=500,
-            verbose=True, progress_queue=None, smooth_override=None, uf_backend="python") -> dict
+            verbose=True, progress_queue=None, smooth_override=None, uf_backend="python",
+            batch_lut=True) -> dict
 ```
 
-Hybrid eTFCE–GRF retrieves exact cluster sizes at the sampled thresholds with one union-find sweep. `max_thresholds` sets the −log(p) grid (default 500, five times the baseline's). Both variants approximate the integral on their chosen grid and share the Gaussian random field probabilities and aggregation.
+Hybrid eTFCE–GRF retrieves exact cluster sizes at the sampled thresholds using analytical prefix-sum collapse below `z_est_thr` and a compensated double-double lazy-offset active-root union-find sweep above `z_est_thr`. `max_thresholds` sets the −log(p) grid (default 500). Both `ptfce_baseline` and `ptfce_exact` share the Gaussian random field probabilities and aggregation.
 
 | `uf_backend` | Execution |
 |--------------|-----------|
@@ -50,6 +51,15 @@ Hybrid eTFCE–GRF retrieves exact cluster sizes at the sampled thresholds with 
 | `"auto"` | Uses Numba if installed. Falls back to Python only if Numba is absent, not on a failed import or compilation. |
 
 The backends use the same thresholds, probability lookup table and aggregation. Tests compare `p`, `logp` and `Z_enhanced` bit for bit on the same software build; this is not a guarantee across platforms. See [`ptfce_baseline`](#ptfce_baseline) for the shared parameters and the [result dict](#result-dict) for outputs.
+
+### `ptfce_continuous_limit`
+
+```python
+ptfce_continuous_limit(Z, mask, z_est_thr=1.3, lut_density=120,
+                       smooth_override=None, verbose=False) -> dict
+```
+
+Evaluates the grid-free continuous limit $\sqrt{2I(v)}$ under the fixed `lut_density × lut_density` conditional-probability lookup table in one union-find pass. Requires `pytfce[accelerated]` (`numba`). Returns the [result dict](#result-dict).
 
 ### Result dict
 

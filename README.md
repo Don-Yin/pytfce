@@ -22,9 +22,10 @@ result["p"], result["Z_enhanced"], result["fwer_z_thresh"]
 | Variant | How it finds clusters | Default threshold grid |
 |---------|-----------------------|-----------------------:|
 | `ptfce_baseline` (R pTFCE method) | Labels connected components at each threshold | 100 |
-| `ptfce_exact` (hybrid eTFCE–GRF) | Updates clusters in one union-find sweep | 500 |
+| `ptfce_exact` (hybrid eTFCE–GRF) | Compensated lazy-offset active-root union-find sweep | 500 |
+| `ptfce_continuous_limit` | Grid-free continuous $\sqrt{2I}$ limit (requires Numba) | exact |
 
-Both use the same Gaussian random field probabilities and aggregation. Cluster sizes are exact at the sampled thresholds; both methods still approximate the integral over thresholds.
+All variants use the same Gaussian random field probabilities and aggregation (`ptfce_baseline` and `ptfce_exact` approximate the integral on their chosen grid; `ptfce_continuous_limit` evaluates the continuous limit).
 
 ### Optional Numba backend
 
