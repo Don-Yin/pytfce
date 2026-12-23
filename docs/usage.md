@@ -14,14 +14,15 @@ Reading NIfTI needs NiBabel (`pip install nibabel`); the array API does not.
 
 ```python
 import nibabel as nib
-from pytfce import ptfce_baseline, ptfce_exact
+from pytfce import ptfce_baseline, ptfce_continuous_limit, ptfce_exact
 
 img = nib.load("zstat1.nii.gz")
 Z = img.get_fdata()
 mask = Z != 0  # or load a proper brain mask
 
-result = ptfce_baseline(Z, mask)  # fast, matches R pTFCE
-result = ptfce_exact(Z, mask)     # hybrid eTFCE–GRF, exact cluster retrieval
+result = ptfce_baseline(Z, mask)          # matches R pTFCE
+result = ptfce_exact(Z, mask)             # hybrid eTFCE–GRF, lazy-offset union-find
+result = ptfce_continuous_limit(Z, mask)  # grid-free continuous limit (requires numba)
 ```
 
 To choose between them, see [Variants](../README.md#variants). Every parameter and result key is in the [API reference](api.md).
